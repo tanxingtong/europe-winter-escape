@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172b35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Europe Escape">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Europe Winter Escape</title>
+<style>
+:root{--ink:#182d36;--muted:#718087;--paper:#f5f4ef;--card:#fff;--line:#e7e7e1;--accent:#b56e4e;--green:#52766c;--navy:#203a46}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(145deg,#172b35,#34535d);color:white;padding:calc(22px + env(safe-area-inset-top)) 20px 26px;border-radius:0 0 26px 26px}
+.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.75}.hero-title{font:600 30px/1.12 Georgia,serif;margin:10px 0}.hero-sub{font-size:13px;opacity:.8}
+.hero-stats{display:flex;gap:9px;margin-top:22px}.stat{background:#ffffff17;border:1px solid #ffffff25;border-radius:13px;padding:10px 12px;flex:1}.stat b{display:block;font-size:18px}.stat span{font-size:10px;opacity:.8}
+main{padding:18px 16px 100px;max-width:760px;margin:auto}.section{display:none}.section.active{display:block}.section-title{font:600 23px Georgia,serif;margin:8px 0 5px}.sub{color:var(--muted);font-size:12px;margin-bottom:16px}
+.quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{background:var(--card);padding:15px;border-radius:16px;border:1px solid var(--line);text-align:left;color:var(--ink);cursor:pointer}.quick .emoji{font-size:21px}.quick b{display:block;margin:9px 0 3px}.quick small{color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.panel h3{margin:0 0 7px;font-size:15px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.pill{display:inline-block;border-radius:99px;padding:5px 9px;font-size:10px;background:#f1eee8;color:#745d4d;margin:2px}.pill.ok{background:#e7f0eb;color:#41695c}.pill.pending{background:#f8eee5;color:#99623f}
+.day-list{display:flex;gap:7px;overflow:auto;padding:5px 0 12px;scrollbar-width:none}.day-btn{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;white-space:nowrap;color:var(--ink);font-size:12px}.day-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
+.event{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0}.time{font-size:12px;font-weight:700;color:var(--accent);padding-top:2px}.event h4{margin:0 0 4px;font-size:14px}.event p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.action{display:inline-block;color:#315d70;font-size:12px;text-decoration:none;margin-top:7px;margin-right:10px}
+button{font:inherit}.primary{border:0;background:var(--navy);color:white;border-radius:12px;padding:11px 14px;font-size:13px;cursor:pointer}.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:9px 12px;font-size:12px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.booking{padding:12px 0;border-bottom:1px solid var(--line)}.booking:last-child{border:0}.booking b{font-size:13px}.booking small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
+input,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px;background:white;color:var(--ink);font:inherit;margin:5px 0 10px}label{font-size:12px;color:var(--muted)}
+.expense{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.check{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.check input{width:18px;margin:0;accent-color:var(--green)}.check.done span{text-decoration:line-through;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fffefaee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#78858a;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:58px}nav button strong{font-size:19px;font-weight:400}nav button.active{color:var(--accent)}
+.cover{height:135px;border-radius:16px;background:linear-gradient(120deg,#d8ddd8,#aabbb8 55%,#647f82);display:flex;align-items:end;padding:14px;color:#18313a;font:italic 22px Georgia,serif;margin-bottom:14px}
+.note{background:#f6f0e9;border-radius:12px;padding:11px;font-size:12px;color:#765a48;line-height:1.5}
+@media(min-width:650px){header{padding-left:max(24px,calc((100vw - 720px)/2));padding-right:max(24px,calc((100vw - 720px)/2))}.hero-title{font-size:38px}.quick-grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+ <div class="eyebrow">WINTER JOURNAL · 2026 / 2027</div>
+ <div class="hero-title">Europe Winter<br>Escape</div>
+ <div class="hero-sub">23 December 2026 — 2 January 2027 · 4 travellers</div>
+ <div class="hero-stats"><div class="stat"><b>11</b><span>DAYS</span></div><div class="stat"><b>5</b><span>DESTINATIONS</span></div><div class="stat"><b>4</b><span>TRAVELLERS</span></div></div>
+</header>
+<main>
+<section id="home" class="section active">
+ <div class="cover">A winter journey through Europe</div>
+ <div class="section-title">Your journey</div><div class="sub">一站一站慢慢探索，享受冬日欧洲。</div>
+ <div class="quick-grid">
+  <button class="quick" onclick="show('itinerary')"><span class="emoji">🗓️</span><b>每日行程</b><small>查看每天安排</small></button>
+  <button class="quick" onclick="show('map')"><span class="emoji">📍</span><b>地图与路线</b><small>打开地点导航</small></button>
+  <button class="quick" onclick="show('bookings')"><span class="emoji">🎫</span><b>预订资料</b><small>机票、酒店、餐厅</small></button>
+  <button class="quick" onclick="show('budget')"><span class="emoji">💶</span><b>旅行预算</b><small>记录实际开销</small></button>
+ </div>
+ <div class="panel"><div class="row"><h3>下一段旅程</h3><span class="pill">23 DEC</span></div><b>吉隆坡 → 多哈 → 维也纳</b><p class="muted">卡塔尔航空 · 通过 Trip.com 购买。请在出发前补上航班时间、订单编号及电子机票。</p></div>
+ <div class="panel"><h3>待确认的行程细节</h3><p class="muted">12月27日国王湖回程后，Bärenwirt 16:00 用餐与 Mirabellplatz 15:00 市集安排有时间重叠；建议确认餐厅预约时间及先后顺序。12月24日 Stadtpark、Karlskirche 的时间也较紧凑。</p></div>
+ <div class="panel"><h3>旅行小提醒</h3><p class="muted">冬季日照较短，圣诞节／元旦营业时间、湖上船班、缆车和公共交通可能调整。出发当天请再次确认官方时刻表。</p></div>
+</section>
+
+<section id="itinerary" class="section">
+ <div class="section-title">每日行程</div><div class="sub">点选日期查看当天安排；可用地图按钮打开导航。</div>
+ <div class="day-list" id="days"></div><div id="dayContent"></div>
+</section>
+
+<section id="map" class="section">
+ <div class="section-title">地图与路线</div><div class="sub">选择地点，在 Google Maps 中查看路线或导航。</div>
+ <div class="panel"><h3>城市路线</h3>
+  <div class="booking"><b>🇦🇹 Vienna · 维也纳</b><small>23–25 December · 圣诞市集、城市漫步</small><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Vienna+Austria">打开城市地图 ↗</a></div>
+  <div class="booking"><b>🇦🇹 Salzburg · 萨尔茨堡</b><small>26–28 December · 城堡、国王湖、哈尔施塔特</small><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Salzburg+Austria">打开城市地图 ↗</a></div>
+  <div class="booking"><b>🇩🇪 Königssee · 国王湖</b><small>27 December · Bus 840 与湖上船班</small><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Konigssee+Germany">打开地点地图 ↗</a></div>
+  <div class="booking"><b>🇨🇿 Prague · 布拉格</b><small>29 December–2 January · CK小镇、城堡区、跨年与返程</small><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Prague+Czechia">打开城市地图 ↗</a></div>
+ </div>
+ <div class="panel"><h3>重点景点与餐厅</h3><div id="places"></div></div>
+ <div class="panel"><h3>交通预算与重要资料</h3>
+  <div class="booking"><b>维也纳机场＋市区交通</b><small>Railjet＋7天 Digital WIEN · 4人 RM496.10；较 Airport Bus 方案省 RM156.95。</small></div>
+  <div class="booking"><b>萨尔茨堡周边交通预算</b><small>预计 €400，前提为组合套票成功购买；含 Bus 840、Königssee 游船、Jennerbahn、Hallstatt 火车及渡船。</small></div>
+  <div class="booking"><b>布拉格72小时交通</b><small>预算 1,544 CZK；请核实是四人合计还是单人票价。</small></div>
+ </div>
+ <div class="panel"><h3>当地美食备忘</h3>
+ <p class="muted"><b>奥地利：</b>Wiener Schnitzel 维也纳炸肉排、Tafelspitz 水煮牛肉、Gulasch 牛肉炖汤、Kaiserschmarrn 皇帝松饼、Käsekrainer 芝士香肠、Kartoffelpuffer 马铃薯煎饼、Punsch 热水果香料饮品。</p>
+ <p class="muted"><b>捷克：</b>Svíčková 奶油蔬菜酱炖牛肉、Goulash 捷克炖牛肉、Schnitzel 炸肉排。</p></div>
+ <div class="note">地图链接需要网络连接。公共交通路线请以当地铁路、巴士及船公司当天公告为准。</div>
+</section>
+
+<section id="bookings" class="section">
+ <div class="section-title">预订与票券</div><div class="sub">已知安排先放入清单；未确认的项目会明确标示。</div>
+ <div class="panel">
+  <h3>航班 Flights</h3>
+  <div class="booking"><b>23 Dec · KUL → DOH → VIE</b><small>Qatar Airways · Trip.com · 已购票（两个独立订单）</small><span class="pill ok">已购票</span></div>
+  <div class="booking"><b>2 Jan · PRG → DOH → KUL</b><small>Qatar Airways · Trip.com · 已购票（两个独立订单）</small><span class="pill ok">已购票</span></div>
+ </div>
+ <div class="panel"><h3>住宿 Stays</h3>
+  <div class="booking"><b>Vienna · 住宿</b><small>住宿地址／订单资料请补充；Brauhof Wien 是平安夜晚餐餐厅，不是住宿。</small><span class="pill pending">待补资料</span></div>
+  <div class="booking"><b>Salzburg · a&o Salzburg</b><small>行程期间住宿；请补上订单确认资料。</small><span class="pill pending">确认状态待补</span></div>
+  <div class="booking"><b>Prague · 住宿</b><small>尚未录入。</small><span class="pill pending">待补资料</span></div>
+ </div>
+ <div class="panel"><h3>餐厅 Restaurants</h3>
+  <div class="booking"><b>24 Dec · Brauhof Wien</b><small>18:00 · 平安夜晚餐 · 已预订</small><span class="pill ok">已预订 ✔️</span></div>
+  <div class="booking"><b>26 Dec · Zwettler’s Wirtshaus</b><small>13:00 · 萨尔茨堡午餐 · Wiener Schnitzel</small><span class="pill ok">已预订 ✔️</span></div>
+  <div class="booking"><b>27 Dec · Bärenwirt</b><small>16:00 用餐时间为行程备注；4人，XT 名下。请核对实际确认时间。</small><span class="pill pending">时间待核实</span></div>
+  <div class="booking"><b>29 Dec · CK 小镇午餐</b><small>Krčma Šatlava／Nona Gina；你标记已预订，请以订单为准。</small><span class="pill ok">已标记预订 ✔️</span></div>
+  <div class="booking"><b>31 Dec · Kuchyň</b><small>订位代码 BR2XQJ6Q；U Glaubiců 作为相关备选备注，餐厅名称需核对。</small><span class="pill ok">已标记预订</span></div>
+ </div>
+ <div class="panel"><h3>补充订单资料</h3><label>订单／确认号码</label><input id="order" placeholder="输入订单号码"><label>备注</label><input id="orderNote" placeholder="例如：酒店地址、二维码存放位置"><button class="primary" onclick="saveNote()">保存备注</button><p class="muted" id="saveMsg"></p></div>
+</section>
+
+<section id="budget" class="section">
+ <div class="section-title">旅行预算</div><div class="sub">以欧元记录；可随时新增、删除开销。未连接共享空间时保存在当前装置；连接后可同步。</div>
+ <div class="panel"><div class="row"><div><div class="muted">已记录开销</div><div id="total" style="font:600 29px Georgia">€0.00</div></div><span class="pill">EUR</span></div></div>
+ <div class="panel"><h3>新增开销</h3><label>项目</label><input id="expenseName" placeholder="例如：午餐、交通、咖啡"><label>金额 (€)</label><input id="expenseAmount" type="number" min="0" step=".01" placeholder="0.00"><label>类别</label><select id="expenseCat"><option>餐饮</option><option>交通</option><option>住宿</option><option>门票</option><option>购物</option><option>其他</option></select><button class="primary" onclick="addExpense()">＋ 记录开销</button></div>
+ <div class="panel"><h3>开销记录</h3><div id="expenses" class="muted">还没有记录。</div></div>
+</section>
+
+<section id="share" class="section">
+ <div class="section-title">家庭共享空间</div>
+ <div class="sub">使用同一个链接，让同行家人查看及更新同一份行程。</div>
+ <div class="panel">
+  <div class="row"><h3>共享状态</h3><span class="pill pending" id="syncStatus">尚未连接</span></div>
+  <p class="muted" id="syncDescription">完成一次云端设置后，即可创建共享链接。共享链接持有人都可以查看及编辑。</p>
+  <label>Supabase Project URL</label><input id="sbUrl" placeholder="https://your-project.supabase.co">
+  <label>Supabase Publishable / anon key</label><input id="sbKey" placeholder="Supabase public anon key">
+  <button class="primary" onclick="connectCloud()">连接云端</button>
+  <p class="muted">这两个值来自你自己的 Supabase 项目设置。只填写 publishable/anon 公钥，绝对不要填写 service_role key。</p>
+ </div>
+ <div class="panel">
+  <h3>创建或加入共享行程</h3>
+  <button class="primary" onclick="createSharedTrip()">创建新的共享链接</button>
+  <label style="display:block;margin-top:14px">已有共享链接／房间代码</label>
+  <input id="joinCode" placeholder="粘贴家人发来的共享链接">
+  <button class="secondary" onclick="joinSharedTrip()">加入共享行程</button>
+  <div id="shareLinkWrap" style="display:none;margin-top:14px">
+   <label>你的共享链接</label><input id="shareLink" readonly>
+   <button class="secondary" onclick="copyShareLink()">复制共享链接</button>
+  </div>
+ </div>
+ <div class="panel"><h3>共享说明</h3><p class="muted">任何获得链接的人都能查看及修改共享资料。请不要把链接公开发布。不要存放护照号码、付款卡资料或其他高度敏感信息。</p></div>
+</section>
+
+<section id="checklist" class="section">
+ <div class="section-title">出发准备</div><div class="sub">勾选完成项目，进度会保存在这台装置。</div>
+ <div class="panel"><h3>重要文件</h3><div id="checks"></div></div>
+ <div class="panel"><h3>冬季行李</h3><div id="packing"></div></div>
+</section>
+</main>
+<nav>
+ <button class="active" data-tab="home" onclick="show('home')"><strong>⌂</strong>首页</button>
+ <button data-tab="itinerary" onclick="show('itinerary')"><strong>▦</strong>行程</button>
+ <button data-tab="map" onclick="show('map')"><strong>⌖</strong>地图</button>
+ <button data-tab="bookings" onclick="show('bookings')"><strong>▣</strong>预订</button>
+ <button data-tab="budget" onclick="show('budget')"><strong>€</strong>预算</button>
+ <button data-tab="checklist" onclick="show('checklist')"><strong>✓</strong>清单</button>
+ <button data-tab="share" onclick="show('share')"><strong>↗</strong>共享</button>
+</nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const trip=[
+{date:"23 DEC",title:"抵达维也纳 · 圣诞市集",city:"Vienna · 维也纳",events:[
+["15:00","抵达住宿、Check-in、整理行李","先安顿行李。Westbahnhof → 住宿：步行。"],
+["16:00","Spittelberg 传统街区圣诞市集","体验传统街区圣诞气氛。营业时间：14:00–21:30。住宿 → Spittelberg：步行约15–20分钟。"],
+["17:30","Freyung／Am Hof 圣诞市集","传统手工艺及美食。营业时间：11:00–22:00。Spittelberg → Am Hof：步行约20–25分钟。"],
+["18:00","Stephansdom 圣史蒂芬大教堂","参观教堂及周边街区；Am Hof → 教堂步行约15分钟。"],
+["19:00","Rathausplatz 市政厅圣诞市集","维也纳经典大型圣诞市集，夜间灯饰。营业时间：10:00–22:00。回住宿可步行或搭公共交通。"],
+["晚间","Bauernbräu／超市","住宿附近晚餐候选；记得去超市购买粮食。"]
+],extra:"机场交通：Railjet＋7天 Digital WIEN，4人 RM496.10，包含机场单程及三天市区无限次交通；比 Airport Bus 方案省 RM156.95。请出发前确认票种、适用日期及乘车条件。"},
+{date:"24 DEC",title:"美景宫＋维也纳市中心 · 平安夜",city:"Vienna · 维也纳",events:[
+["09:30","早餐、出发",""],
+["10:30","Upper Belvedere 上美景宫","欣赏《吻》；需要预订。你提供的时段：09:00–14:00。"],
+["12:00","Belvedere 美景宫花园","花园散步及拍照。"],
+["13:00","Belvedere 圣诞市集、午餐","营业时间：11:00–17:00。"],
+["14:30","Stadtpark 城市公园","金色约翰·施特劳斯雕像；建议停留30–45分钟。"],
+["14:35","Karlskirche 圣查理教堂","巴洛克建筑；建议入内参观。你提供的时段：11:30–19:00。注意与 Stadtpark 时间有重叠，按体力调整。"],
+["15:15","Naschmarkt 传统市场","体验当地食品市场。平安夜部分摊位可能提早收摊，建议尽早逛。"],
+["16:00","返回住宿",""],
+["18:00","Brauhof Wien 平安夜晚餐","已预订 ✔️。餐厅：Brauhof Wien Restaurant Biergarten & Brauerei。"]
+],extra:"平安夜备选餐厅：Zum Hagenthaler（步行约5分钟）；Mariahilferbräu（步行约9分钟）。交通：住宿 → 美景宫可搭电车；市中心景点之间以步行为主。"},
+{date:"25 DEC",title:"美泉宫＋霍夫堡＋圣诞市集",city:"Vienna · 维也纳",events:[
+["08:30","早餐、出发",""],
+["09:00","Schönbrunn Palace 美泉宫内部","参观哈布斯堡王朝皇宫内部。营业时间：08:30–17:30。"],
+["10:30","美泉宫花园","宫殿花园散步。"],
+["11:15","Gloriette 凉亭","沿山坡步行上去，欣赏宫殿与维也纳景色。"],
+["12:00","Schönbrunn 圣诞市集、午餐","逛摊位、吃午餐、喝热饮。营业时间：10:00–19:00。"],
+["13:30","搭地铁返回市中心","U4 地铁至 Karlsplatz。"],
+["14:30","Hofburg 皇宫外部、Heldenplatz 英雄广场","欣赏皇宫外观、拍照散步。"],
+["15:30","Maria-Theresien-Platz 圣诞市集","欣赏艺术史博物馆建筑与圣诞灯饰；可在这里吃晚餐。市集营业时间：11:00–19:00。博物馆需预订，营业安排另行确认。"],
+["17:30","Demel／Café Sacher","Demel：Kaiserschmarrn；Café Sacher：Sachertorte。两家可按时间及排队情况取舍。"],
+["20:00","Votive Church · Light of Creation","门票已购买 ✔️；你提供的信息为约17:00亮灯。"]
+],extra:"交通：住宿 → 美泉宫：Westbahnhof 搭电车60号至 Schloss Schönbrunn 附近；美泉宫 → 市中心：U4 至 Karlsplatz；Karlsplatz → Hofburg 步行约15分钟；Hofburg → Maria-Theresien-Platz 步行约10分钟；市集 → Demel 步行约10–15分钟；Demel → Café Sacher 步行约10分钟。"},
+{date:"26 DEC",title:"维也纳 → 萨尔茨堡",city:"Vienna · Salzburg",events:[
+["早上","火车前往 Salzburg","建议预留交通缓冲；车次及出发时间待补。"],
+["13:00","Zwettler’s Wirtshaus 午餐","炸猪扒 Wiener Schnitzel；已预订 ✔️。"],
+["14:00","萨尔茨堡老城区散步","欣赏巴洛克建筑。"],
+["14:30","Hohensalzburg Fortress 萨尔茨堡要塞","搭缆车上山、参观城堡、俯瞰城市。你提供的资料：12月通常开放至17:00，最后入场16:30；出发前核实节日时间。"],
+["16:30","Getreidegasse 粮食胡同／Café Tomaselli","喝咖啡、吃蛋糕；逛特色商店、拍照。"],
+["傍晚","Salzburg Christkindlmarkt 圣诞市集","你提供的市集闭市时间为18:00。之后回 a&o Salzburg。"]
+],extra:"萨尔茨堡及周边交通预算预计 €400，以组合套票成功购买为前提，另留少量缓冲。预算涵盖 Bus 840 德国路段、Königssee 游船、Jennerbahn 缆车、Hallstatt 火车及渡船。"},
+{date:"27 DEC",title:"Königssee 国王湖一日游",city:"Salzburg · Berchtesgaden · Germany",events:[
+["07:00","前往 Salzburg Hbf 巴士站","从 a&o Salzburg 步行前往。搭车位置：火车站前 H&M 楼下 J 月台，Forum 1 购物中心旁、McDonald’s 对面。"],
+["08:10","Bus 840 出发","确认车头显示「840 Königssee」或「Jennerbahn」直达国王湖。建议坐右边靠窗，沿途可看阿尔卑斯山与乡间风光。"],
+["09:45","Königssee 游船","乘船前往 St. Bartholomä；船班请以当天运营公告为准。"],
+["10:20","St. Bartholomä 圣巴多罗梅教堂","下船后步行约5分钟；教堂免费参观。湖边步道散步约30分钟，拍红顶教堂与瓦茨曼山。"],
+["可选","Obersee 奥伯湖／Röthbach 瀑布","从圣巴多罗梅步行约20分钟；来回约1.5小时。视时间、天气及体力决定，不要影响回程巴士。"],
+["11:35","返回码头","原计划搭船回 Seelände；请现场确认船班与排队情况。"],
+["12:56","Bus 840 回 Salzburg","冬季时刻表所列：Königssee 12:56 出发，Salzburg Hbf 14:04 抵达。备选：13:56→15:04、14:56→16:04、15:56→17:04。"],
+["14:04","前往 Bärenwirt","建议搭出租车。餐厅预约信息：4人，XT 名下。"],
+["15:00","Mirabellplatz Christmas Market","市集开到19:00。此安排与前往餐厅／16:00用餐时间有冲突，需调整先后。"],
+["16:00","Bärenwirt 午餐／用餐","你提供的用餐时间为16:00；请再次确认餐厅实际预约时间。"],
+["天气许可","Jennerbahn 缆车（备选）","若天气晴朗、时间允许，可考虑搭缆车看雪山；优先确保船班及回程巴士。"]
+],extra:"Bus 840 冬季时刻表（25.10.2026–15.05.2027）：https://albus.at/wp-content/uploads/2026/05/FP-SVV-Linie840_Bus840_Salzburg_Hauptbahnhof%E2%80%93Anif%E2%80%93Marktschellenberg%E2%80%93Berchtesgaden%E2%80%93Unterstein%E2%80%93Koenigssee%E2%80%93Jennerbahn_WINTERFAHRPLAN_WINTERTIMETABLE_25.10.2026-15.05.2027.pdf。湖上船班、天气和交通可能影响行程。"},
+{date:"28 DEC",title:"Hallstatt 哈尔施塔特一日游",city:"Salzburg · Hallstatt",events:[
+["07:30","早餐","住宿简单吃。"],
+["08:00","Salzburg 出发","公共交通前往 Hallstatt；实际车次和转乘时间待核实。"],
+["10:15","抵达 Hallstatt","以实际交通班次为准。"],
+["10:45","湖畔及明信片拍摄点","欣赏经典湖景。"],
+["12:00","午餐","当地餐厅。"],
+["13:00","Market Square 市集广场","彩色房屋、教堂。"],
+["14:00","湖边散步","享受冬季小镇氛围。"],
+["15:00","咖啡、自由活动","视天气决定。"],
+["16:00","返回 Salzburg","不建议太晚离开。"],
+["晚上","Zirkelwirt 晚餐","炸鸡、炸牛排。"]
+],extra:"交通方案 A：Salzburg Hbf 搭 Bus 150（约1小时45分钟，视班次）至 Bad Ischl Bahnhof，转 Bus 541 至 Gosaumühle，再转 Bus 543 至 Hallstatt Lahn。方案 B：火车经 Attnang-Puchheim 转车至 Hallstatt Bahnhof，再步行至码头搭渡船到 Hallstatt Markt；你备注该铁路路段维修，需重新确认是否恢复及可行性。"},
+{date:"29 DEC",title:"萨尔茨堡 → CK小镇 → 布拉格",city:"Salzburg · Český Krumlov · Prague",events:[
+["08:50","从 Salzburg 出发","私人包车前往 CK 小镇。"],
+["中午","Český Krumlov CK 小镇","参观彩绘塔及小镇。"],
+["14:00","午餐：Krčma Šatlava／Nona Gina","你标记已预订 ✔️；请以订单确认的餐厅为准。"],
+["晚上","抵达布拉格、Check-in","包车直达住宿。"],
+["晚上","附近超市购买日用品","步行；之后休息。"]
+],extra:"布拉格72小时交通票预算：1,544 CZK。请确认适用开始时间、票种与四人总额／个人金额。"},
+{date:"30 DEC",title:"布拉格旧城区 · 白天与夜景",city:"Prague · 布拉格",events:[
+["09:00","早餐候选","Louvre Café（芝士蛋糕、热可可）；Cinamood（肉桂卷）；Artic Bake House（酸种面包）；Kolacherie（当地甜点）。"],
+["09:30","Powder Tower 火药塔","电车／步行按住宿位置安排。"],
+["10:00","Municipal House 市民会馆","步行。"],
+["10:45","Old Town Square 老城广场","胡思巷一带。"],
+["11:15","布拉格天文钟／老市政厅登塔","建议登塔；整点报时。"],
+["12:00","午餐候选","Havelská Koruna／Restaurace Mlejnice／VENUE 早午餐；步行约5分钟范围。"],
+["13:00","Havelská 市集","步行。"],
+["13:30","泰恩教堂及老城区小巷","Church of Our Lady before Týn 周边。"],
+["14:30","瓦茨拉夫广场／OC Quadrio","逛街购物。"],
+["15:30","查理大桥","看内波穆克圣约翰雕像；可选 Prague Venice Boat Trip（约50分钟）；Good Food Coffee & Bakery 烟囱冰淇淋。"],
+["16:30","查理大桥夜景、城堡亮灯","拍摄夜景。"],
+["17:00","圣诞市集","老城广场或瓦茨拉夫广场圣诞市集。"],
+["18:00","晚餐","按当天体力及订位安排。"],
+["19:30","返回住宿","电车。"]
+],extra:"布拉格特色料理：Svíčková（奶油蔬菜酱炖牛肉配面包饺子）、Goulash（捷克炖牛肉配面包饺子）、Schnitzel（炸肉排）。"},
+{date:"31 DEC",title:"布拉格城堡区＋跨年夜",city:"Prague · 布拉格",events:[
+["08:30","早餐、从住宿出发","Bageterie Boulevard 法式长棍三明治候选；搭电车。"],
+["09:15","抵达 Prague Castle 布拉格城堡","城堡门票：每人490 CZK（按你提供的资料）。"],
+["09:30","St. Vitus Cathedral 圣维特大教堂","慕夏之窗、玫瑰窗、内波穆克相关景点。"],
+["10:15","Old Royal Palace 旧皇宫","弗拉迪斯拉夫大厅、布拉格掷窗事件相关地点、土地登记所。"],
+["11:00","St. George’s Basilica 圣乔治大教堂","罗马式拱门、木造天花板、陵墓与湿壁画。"],
+["11:30","Golden Lane 黄金巷","卡夫卡故居及巷弄历史；部分传说内容可现场了解。"],
+["12:15","城堡观景点","拍照。"],
+["13:00","城堡周边自由活动",""],
+["14:15","Kuchyň 午餐","订位代码 BR2XQJ6Q；U Glaubiců 为备选／相关备注，请核对订位餐厅。"],
+["15:45","Malá Strana 小城区","步行。"],
+["16:15","Lennon Wall 列侬墙","步行。"],
+["之后","Park Cihelná","看天鹅与查理大桥河景。"],
+["16:45","搭电车回住宿",""],
+["17:30","休息、换衣服",""],
+["18:30","前往跨年晚餐","电车。"],
+["19:00","跨年晚餐","餐厅名称待补。"],
+["21:00","老城广场","感受跨年气氛；确认当地跨年活动及交通安排。"]
+],extra:"城堡区建议尽早入场，避免节日营业时间影响。白天已经游览城堡区，晚上不必再特地上城堡。"},
+{date:"1 JAN",title:"元旦慢游 · 高堡与河岸夜景",city:"Prague · 布拉格",events:[
+["09:30","早餐","住宿附近／步行。"],
+["10:30","抵达 Vyšehrad 高堡",""],
+["10:45","高堡城墙、历史堡垒",""],
+["11:15","圣彼得与圣保罗大教堂",""],
+["11:45","高堡公墓","慕夏墓等。"],
+["12:15","高堡观景点","欣赏伏尔塔瓦河全景。"],
+["13:00","午餐：Pod Vyšehradem","高堡附近。"],
+["14:00","前往国家剧院","外围散步。"],
+["15:00","Café Louvre","咖啡与甜点。"],
+["16:00","伏尔塔瓦河岸","拍摄城市夜景。"],
+["17:00","Mariánské náměstí 圣诞市集","你提供的闭市时间为20:00；请核实元旦营业安排。"],
+["18:45","晚餐",""],
+["20:00","返回住宿","电车。"]
+],extra:"建议维持慢游节奏。Café Louvre 可考虑 Svíčková、Goulash、Apple Strudel、Sacher Cake、Viennese Coffee。Pork’s Mostecká 等未订到的餐厅可作为之后有空位时的备选。"},
+{date:"2 JAN",title:"布拉格 → 吉隆坡",city:"Prague · Doha · Kuala Lumpur",events:[
+["08:00","早餐","住宿附近步行。"],
+["09:00","整理行李、Check-out",""],
+["10:00–12:00","前往机场","Bolt／私人接送；按实际航班时间及机场要求调整。"],
+["14:00–16:00","航班起飞时段（待核实）","卡塔尔航空，经多哈返回吉隆坡。请以电子机票为准。"]
+],extra:"返程机票通过 Trip.com 购买，两个独立订单。建议提前确认行李直挂、转机时间及航班状态。"}
+];
+let selected=0;
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0)}
+function renderDays(){document.getElementById('days').innerHTML=trip.map((d,i)=>`<button class="day-btn ${i===selected?'active':''}" onclick="selectDay(${i})">${d.date}</button>`).join('');let d=trip[selected];document.getElementById('dayContent').innerHTML=`<div class="panel"><span class="pill">${d.city}</span><h3 style="font:600 20px Georgia;margin-top:9px">${d.title}</h3>${d.events.map(e=>`<div class="event"><div class="time">${e[0]}</div><div><h4>${e[1]}</h4><p>${e[2]||''}</p></div></div>`).join('')}<div class="note" style="margin-top:12px">${d.extra||''}</div><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.city)}">在地图查看地点 ↗</a></div>`}
+function selectDay(i){selected=i;renderDays()}
+const places=[["Hohensalzburg Fortress","Salzburg"],["Hallstatt","Hallstatt, Austria"],["St. Bartholomä","Königssee, Germany"],["Bärenwirt","Bärenwirt Salzburg"],["Zwettler’s Wirtshaus","Zwettler’s Wirtshaus Salzburg"],["Brauhof Wien","Brauhof Wien Vienna"]];
+document.getElementById('places').innerHTML=places.map(p=>`<div class="booking"><b>${p[0]}</b><br><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p[1])}">Google Maps ↗</a></div>`).join('');
+const checklist=["护照与签证／入境文件","机票与 Trip.com 订单","住宿确认资料","旅行保险资料","银行卡与少量现金","手机漫游／eSIM","重要文件离线备份"];
+const packing=["保暖外套","保暖内层与毛衣","防水防滑鞋","围巾、帽子、手套","厚袜子","雨伞或防水外套","充电器与行动电源","常用药品"];
+function renderChecks(){[['checks',checklist],['packing',packing]].forEach(([id,arr])=>{document.getElementById(id).innerHTML=arr.map((x,i)=>`<label class="check"><input type="checkbox" data-key="${id}-${i}"><span>${x}</span></label>`).join('')});document.querySelectorAll('.check input').forEach(c=>{c.checked=localStorage.getItem(c.dataset.key)==='1';c.closest('.check').classList.toggle('done',c.checked);c.onchange=()=>{localStorage.setItem(c.dataset.key,c.checked?'1':'0');c.closest('.check').classList.toggle('done',c.checked)}})}
+function getExpenses(){return JSON.parse(localStorage.getItem('expenses')||'[]')}
+function renderExpenses(){let a=getExpenses();document.getElementById('total').textContent='€'+a.reduce((s,x)=>s+x.amount,0).toFixed(2);document.getElementById('expenses').innerHTML=a.length?a.map((x,i)=>`<div class="expense"><span>${x.name} <small style="color:#888">· ${x.cat}</small></span><span>€${x.amount.toFixed(2)} <button class="secondary" onclick="delExpense(${i})">删除</button></span></div>`).join(''):'还没有记录。'}
+function addExpense(){let name=document.getElementById('expenseName').value.trim(),amount=Number(document.getElementById('expenseAmount').value),cat=document.getElementById('expenseCat').value;if(!name||!amount||amount<0)return alert('请填写项目和有效金额。');let a=getExpenses();a.push({name,amount,cat});localStorage.setItem('expenses',JSON.stringify(a));document.getElementById('expenseName').value='';document.getElementById('expenseAmount').value='';renderExpenses()}
+function delExpense(i){let a=getExpenses();a.splice(i,1);localStorage.setItem('expenses',JSON.stringify(a));renderExpenses()}
+function saveNote(){localStorage.setItem('order',document.getElementById('order').value);localStorage.setItem('orderNote',document.getElementById('orderNote').value);document.getElementById('saveMsg').textContent='已保存在这台装置。'}
+document.getElementById('order').value=localStorage.getItem('order')||'';document.getElementById('orderNote').value=localStorage.getItem('orderNote')||'';
+renderDays();renderChecks();renderExpenses();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+// Shared-link cloud sync. Supabase RPC validates the secret link token.
+let cloudClient=null, sharedTripId=null, sharedToken=null, syncTimer=null, applyingRemote=false;
+const cloudPayload=()=>({
+ expenses:JSON.parse(localStorage.getItem('expenses')||'[]'),
+ order:localStorage.getItem('order')||'',
+ orderNote:localStorage.getItem('orderNote')||'',
+ checks:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('checks-')||k.startsWith('packing-')).map(k=>[k,localStorage.getItem(k)])),
+ updatedAt:new Date().toISOString()
+});
+function applyCloudPayload(p){
+ if(!p)return;applyingRemote=true;
+ if(Array.isArray(p.expenses))localStorage.setItem('expenses',JSON.stringify(p.expenses));
+ if(p.order!==undefined)localStorage.setItem('order',p.order);
+ if(p.orderNote!==undefined)localStorage.setItem('orderNote',p.orderNote);
+ if(p.checks)Object.entries(p.checks).forEach(([k,v])=>localStorage.setItem(k,v));
+ renderExpenses();renderChecks();
+ document.getElementById('order').value=localStorage.getItem('order')||'';
+ document.getElementById('orderNote').value=localStorage.getItem('orderNote')||'';
+ applyingRemote=false;
+}
+function setSyncStatus(label,desc,ok=false){
+ const el=document.getElementById('syncStatus');if(!el)return;
+ el.textContent=label;el.className='pill '+(ok?'ok':'pending');
+ document.getElementById('syncDescription').textContent=desc;
+}
+function connectCloud(){
+ const url=document.getElementById('sbUrl').value.trim(),key=document.getElementById('sbKey').value.trim();
+ if(!url||!key)return alert('请填写 Supabase Project URL 和 publishable/anon key。');
+ if(!window.supabase)return alert('Supabase SDK 尚未载入，请检查网络后重试。');
+ localStorage.setItem('sbUrl',url);localStorage.setItem('sbKey',key);
+ cloudClient=window.supabase.createClient(url,key);
+ setSyncStatus('云端已连接','现在可以创建共享链接或加入家人的行程。',true);
+ if(sharedTripId&&sharedToken)startSharedSync();
+}
+function saveRoomToUrl(){
+ const u=new URL(location.href);u.searchParams.set('trip',sharedTripId);u.searchParams.set('key',sharedToken);
+ history.replaceState({},'',u.toString());
+ document.getElementById('shareLinkWrap').style.display='block';
+ document.getElementById('shareLink').value=u.toString();
+}
+async function createSharedTrip(){
+ if(!cloudClient)return alert('请先连接 Supabase 云端。');
+ const {data,error}=await cloudClient.rpc('create_shared_trip');
+ if(error)return alert('创建失败：'+error.message);
+ sharedTripId=data.trip_id;sharedToken=data.share_token;saveRoomToUrl();startSharedSync();
+}
+async function joinSharedTrip(){
+ if(!cloudClient)return alert('请先连接 Supabase 云端。');
+ const raw=document.getElementById('joinCode').value.trim();
+ let u;try{u=new URL(raw);}catch(e){return alert('请粘贴完整共享网址。');}
+ const id=u.searchParams.get('trip'),token=u.searchParams.get('key');
+ if(!id||!token)return alert('链接中找不到共享行程资料。');
+ sharedTripId=id;sharedToken=token;saveRoomToUrl();startSharedSync();
+}
+async function pullShared(){
+ if(!cloudClient||!sharedTripId||!sharedToken)return;
+ const {data,error}=await cloudClient.rpc('read_shared_trip',{p_trip_id:sharedTripId,p_share_token:sharedToken});
+ if(error){setSyncStatus('同步失败',error.message);return;}
+ applyCloudPayload(data);setSyncStatus('已同步','共享行程已从云端更新。',true);
+}
+async function pushShared(){
+ if(applyingRemote||!cloudClient||!sharedTripId||!sharedToken)return;
+ const {error}=await cloudClient.rpc('write_shared_trip',{p_trip_id:sharedTripId,p_share_token:sharedToken,p_payload:cloudPayload()});
+ if(error)setSyncStatus('保存失败',error.message);else setSyncStatus('已保存','修改已保存到共享行程。',true);
+}
+function startSharedSync(){
+ if(syncTimer)clearInterval(syncTimer);
+ pullShared();syncTimer=setInterval(pullShared,8000);
+ setSyncStatus('正在同步','共享资料每8秒检查一次更新。',true);
+}
+function copyShareLink(){
+ const v=document.getElementById('shareLink').value;
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(()=>alert('共享链接已复制。')).catch(()=>{document.getElementById('shareLink').select();alert('请手动复制链接。')});
+ else{document.getElementById('shareLink').select();alert('请手动复制链接。')}
+}
+function autoConnectFromSaved(){
+ const url=localStorage.getItem('sbUrl'),key=localStorage.getItem('sbKey');
+ if(url&&key&&window.supabase){cloudClient=window.supabase.createClient(url,key);document.getElementById('sbUrl').value=url;document.getElementById('sbKey').value=key;}
+ const u=new URL(location.href),id=u.searchParams.get('trip'),token=u.searchParams.get('key');
+ if(id&&token){sharedTripId=id;sharedToken=token;document.getElementById('shareLinkWrap').style.display='block';document.getElementById('shareLink').value=location.href;if(cloudClient)startSharedSync();}
+}
+const _addExpense=addExpense;addExpense=function(){_addExpense();pushShared()};
+const _delExpense=delExpense;delExpense=function(i){_delExpense(i);pushShared()};
+const _saveNote=saveNote;saveNote=function(){_saveNote();pushShared()};
+document.addEventListener('change',e=>{if(e.target.matches('.check input'))setTimeout(pushShared,150)});
+setTimeout(autoConnectFromSaved,700);
+
+</script>
+</body></html>
