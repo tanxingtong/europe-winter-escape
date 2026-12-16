@@ -20,7 +20,7 @@ main{padding:18px 16px 100px;max-width:760px;margin:auto}.section{display:none}.
 .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.quick{background:var(--card);padding:15px;border-radius:16px;border:1px solid var(--line);text-align:left;color:var(--ink);cursor:pointer}.quick .emoji{font-size:21px}.quick b{display:block;margin:9px 0 3px}.quick small{color:var(--muted)}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.panel h3{margin:0 0 7px;font-size:15px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.pill{display:inline-block;border-radius:99px;padding:5px 9px;font-size:10px;background:#f1eee8;color:#745d4d;margin:2px}.pill.ok{background:#e7f0eb;color:#41695c}.pill.pending{background:#f8eee5;color:#99623f}
 .day-list{display:flex;gap:7px;overflow:auto;padding:5px 0 12px;scrollbar-width:none}.day-btn{border:1px solid var(--line);background:white;border-radius:12px;padding:9px 12px;white-space:nowrap;color:var(--ink);font-size:12px}.day-btn.active{background:var(--navy);color:white;border-color:var(--navy)}
-.event{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0}.time{font-size:12px;font-weight:700;color:var(--accent);padding-top:2px}.event h4{margin:0 0 4px;font-size:14px}.event p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}
+.event{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.event:last-child{border:0}.time{font-size:12px;font-weight:700;color:var(--accent);padding-top:2px}.event h4{margin:0 0 4px;font-size:14px}.event p{margin:0;color:var(--muted);font-size:12px;line-height:1.5}.event-tools{margin-top:6px;display:flex;gap:7px}.event-tools button,.day-tools button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 8px;font-size:11px;color:var(--ink)}.day-tools{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.add-event{margin-top:12px}
 .action{display:inline-block;color:#315d70;font-size:12px;text-decoration:none;margin-top:7px;margin-right:10px}
 button{font:inherit}.primary{border:0;background:var(--navy);color:white;border-radius:12px;padding:11px 14px;font-size:13px;cursor:pointer}.secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;padding:9px 12px;font-size:12px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.booking{padding:12px 0;border-bottom:1px solid var(--line)}.booking:last-child{border:0}.booking b{font-size:13px}.booking small{display:block;color:var(--muted);margin-top:4px;line-height:1.4}
@@ -57,7 +57,7 @@ nav button{border:0;background:none;color:#78858a;font-size:10px;display:flex;fl
 
 <section id="itinerary" class="section">
  <div class="section-title">每日行程</div><div class="sub">点选日期查看当天安排；可用地图按钮打开导航。</div>
- <div class="day-list" id="days"></div><div id="dayContent"></div>
+ <div class="day-list" id="days"></div><div class="day-tools"><button onclick="addDay()">＋ 新增一天</button><button onclick="editDay()">编辑当天资料</button><button onclick="deleteDay()">删除这一天</button></div><div id="dayContent"></div>
 </section>
 
 <section id="map" class="section">
@@ -178,8 +178,8 @@ const trip=[
 ["11:15","Gloriette 凉亭","沿山坡步行上去，欣赏宫殿与维也纳景色。"],
 ["12:00","Schönbrunn 圣诞市集、午餐","逛摊位、吃午餐、喝热饮。营业时间：10:00–19:00。"],
 ["13:30","搭地铁返回市中心","U4 地铁至 Karlsplatz。"],
-["14:30","Hofburg 皇宫外部、Heldenplatz 英雄广场、2.30PM參觀艺术史博物馆建筑","欣赏皇宫外观、拍照散步。"],
-["15:30","Maria-Theresien-Platz 圣诞市集","可在这里吃晚餐。市集营业时间：11:00–19:00。博物馆需预订，营业安排另行确认。"],
+["14:30","Hofburg 皇宫外部、Heldenplatz 英雄广场","欣赏皇宫外观、拍照散步。"],
+["15:30","Maria-Theresien-Platz 圣诞市集","欣赏艺术史博物馆建筑与圣诞灯饰；可在这里吃晚餐。市集营业时间：11:00–19:00。博物馆需预订，营业安排另行确认。"],
 ["17:30","Demel／Café Sacher","Demel：Kaiserschmarrn；Café Sacher：Sachertorte。两家可按时间及排队情况取舍。"],
 ["20:00","Votive Church · Light of Creation","门票已购买 ✔️；你提供的信息为约17:00亮灯。"]
 ],extra:"交通：住宿 → 美泉宫：Westbahnhof 搭电车60号至 Schloss Schönbrunn 附近；美泉宫 → 市中心：U4 至 Karlsplatz；Karlsplatz → Hofburg 步行约15分钟；Hofburg → Maria-Theresien-Platz 步行约10分钟；市集 → Demel 步行约10–15分钟；Demel → Café Sacher 步行约10分钟。"},
@@ -282,7 +282,15 @@ const trip=[
 ];
 let selected=0;
 function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));window.scrollTo(0,0)}
-function renderDays(){document.getElementById('days').innerHTML=trip.map((d,i)=>`<button class="day-btn ${i===selected?'active':''}" onclick="selectDay(${i})">${d.date}</button>`).join('');let d=trip[selected];document.getElementById('dayContent').innerHTML=`<div class="panel"><span class="pill">${d.city}</span><h3 style="font:600 20px Georgia;margin-top:9px">${d.title}</h3>${d.events.map(e=>`<div class="event"><div class="time">${e[0]}</div><div><h4>${e[1]}</h4><p>${e[2]||''}</p></div></div>`).join('')}<div class="note" style="margin-top:12px">${d.extra||''}</div><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.city)}">在地图查看地点 ↗</a></div>`}
+function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[c]))}
+function renderDays(){document.getElementById('days').innerHTML=trip.map((d,i)=>`<button class="day-btn ${i===selected?'active':''}" onclick="selectDay(${i})">${esc(d.date)}</button>`).join('');if(!trip.length){document.getElementById('dayContent').innerHTML='<div class="panel">目前没有行程日。请新增一天。</div>';return}selected=Math.max(0,Math.min(selected,trip.length-1));let d=trip[selected];document.getElementById('dayContent').innerHTML=`<div class="panel"><span class="pill">${esc(d.city)}</span><h3 style="font:600 20px Georgia;margin-top:9px">${esc(d.title)}</h3>${d.events.map((e,i)=>`<div class="event"><div class="time">${esc(e[0])}</div><div><h4>${esc(e[1])}</h4><p>${esc(e[2]||'')}</p><div class="event-tools"><button onclick="editEvent(${i})">编辑</button><button onclick="deleteEvent(${i})">删除</button></div></div></div>`).join('')}<button class="primary add-event" onclick="addEvent()">＋ 新增行程项目</button><div class="note" style="margin-top:12px">${esc(d.extra||'')}</div><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(d.city)}">在地图查看地点 ↗</a></div>`}
+function persistItinerary(){localStorage.setItem('tripItinerary',JSON.stringify(trip));pushShared()}
+function addEvent(){if(!trip.length)return;let time=prompt('时间（例如 10:30）','10:00');if(time===null)return;let title=prompt('活动／地点名称');if(!title)return;let note=prompt('备注（可留空）','')||'';trip[selected].events.push([time,title,note]);renderDays();persistItinerary()}
+function editEvent(i){let e=trip[selected].events[i];let time=prompt('时间',e[0]);if(time===null)return;let title=prompt('活动／地点名称',e[1]);if(title===null||!title.trim())return;let note=prompt('备注',e[2]||'');if(note===null)return;trip[selected].events[i]=[time,title,note];renderDays();persistItinerary()}
+function deleteEvent(i){if(!confirm('确定删除这个行程项目？'))return;trip[selected].events.splice(i,1);renderDays();persistItinerary()}
+function addDay(){let date=prompt('日期（例如 3 JAN）');if(!date)return;let title=prompt('当天标题','自由活动');if(!title)return;let city=prompt('城市／地点','Prague · 布拉格')||'';trip.push({date,title,city,events:[],extra:''});selected=trip.length-1;renderDays();persistItinerary()}
+function editDay(){if(!trip.length)return;let d=trip[selected];let date=prompt('日期',d.date);if(date===null)return;let title=prompt('当天标题',d.title);if(title===null)return;let city=prompt('城市／地点',d.city);if(city===null)return;let extra=prompt('当天补充说明',d.extra||'');if(extra===null)return;Object.assign(d,{date,title,city,extra});renderDays();persistItinerary()}
+function deleteDay(){if(!trip.length)return;if(!confirm('确定删除整天及其所有行程项目？'))return;trip.splice(selected,1);selected=Math.max(0,selected-1);renderDays();persistItinerary()}
 function selectDay(i){selected=i;renderDays()}
 const places=[["Hohensalzburg Fortress","Salzburg"],["Hallstatt","Hallstatt, Austria"],["St. Bartholomä","Königssee, Germany"],["Bärenwirt","Bärenwirt Salzburg"],["Zwettler’s Wirtshaus","Zwettler’s Wirtshaus Salzburg"],["Brauhof Wien","Brauhof Wien Vienna"]];
 document.getElementById('places').innerHTML=places.map(p=>`<div class="booking"><b>${p[0]}</b><br><a class="action" target="_blank" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(p[1])}">Google Maps ↗</a></div>`).join('');
@@ -295,6 +303,7 @@ function addExpense(){let name=document.getElementById('expenseName').value.trim
 function delExpense(i){let a=getExpenses();a.splice(i,1);localStorage.setItem('expenses',JSON.stringify(a));renderExpenses()}
 function saveNote(){localStorage.setItem('order',document.getElementById('order').value);localStorage.setItem('orderNote',document.getElementById('orderNote').value);document.getElementById('saveMsg').textContent='已保存在这台装置。'}
 document.getElementById('order').value=localStorage.getItem('order')||'';document.getElementById('orderNote').value=localStorage.getItem('orderNote')||'';
+const savedItinerary=localStorage.getItem('tripItinerary');if(savedItinerary){try{const parsed=JSON.parse(savedItinerary);if(Array.isArray(parsed)&&parsed.length)trip.splice(0,trip.length,...parsed)}catch(e){}}
 renderDays();renderChecks();renderExpenses();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 
@@ -305,6 +314,7 @@ const cloudPayload=()=>({
  order:localStorage.getItem('order')||'',
  orderNote:localStorage.getItem('orderNote')||'',
  checks:Object.fromEntries(Object.keys(localStorage).filter(k=>k.startsWith('checks-')||k.startsWith('packing-')).map(k=>[k,localStorage.getItem(k)])),
+ itinerary:trip,
  updatedAt:new Date().toISOString()
 });
 function applyCloudPayload(p){
@@ -313,6 +323,7 @@ function applyCloudPayload(p){
  if(p.order!==undefined)localStorage.setItem('order',p.order);
  if(p.orderNote!==undefined)localStorage.setItem('orderNote',p.orderNote);
  if(p.checks)Object.entries(p.checks).forEach(([k,v])=>localStorage.setItem(k,v));
+ if(Array.isArray(p.itinerary)){trip.splice(0,trip.length,...p.itinerary);localStorage.setItem('tripItinerary',JSON.stringify(trip));selected=Math.min(selected,Math.max(0,trip.length-1));renderDays()}
  renderExpenses();renderChecks();
  document.getElementById('order').value=localStorage.getItem('order')||'';
  document.getElementById('orderNote').value=localStorage.getItem('orderNote')||'';
@@ -342,7 +353,7 @@ async function createSharedTrip(){
  if(!cloudClient)return alert('请先连接 Supabase 云端。');
  const {data,error}=await cloudClient.rpc('create_shared_trip');
  if(error)return alert('创建失败：'+error.message);
- sharedTripId=data.trip_id;sharedToken=data.share_token;saveRoomToUrl();startSharedSync();
+ sharedTripId=data.trip_id;sharedToken=data.share_token;saveRoomToUrl();await pushShared();startSharedSync();
 }
 async function joinSharedTrip(){
  if(!cloudClient)return alert('请先连接 Supabase 云端。');
@@ -356,7 +367,7 @@ async function pullShared(){
  if(!cloudClient||!sharedTripId||!sharedToken)return;
  const {data,error}=await cloudClient.rpc('read_shared_trip',{p_trip_id:sharedTripId,p_share_token:sharedToken});
  if(error){setSyncStatus('同步失败',error.message);return;}
- applyCloudPayload(data);setSyncStatus('已同步','共享行程已从云端更新。',true);
+ const hasItinerary=Array.isArray(data?.itinerary);applyCloudPayload(data);if(!hasItinerary){await pushShared()}setSyncStatus('已同步','共享行程已从云端更新。',true);
 }
 async function pushShared(){
  if(applyingRemote||!cloudClient||!sharedTripId||!sharedToken)return;
@@ -366,7 +377,7 @@ async function pushShared(){
 function startSharedSync(){
  if(syncTimer)clearInterval(syncTimer);
  pullShared();syncTimer=setInterval(pullShared,8000);
- setSyncStatus('正在同步','共享资料每8秒检查一次更新。',true);
+ setSyncStatus('正在同步','共享资料每8秒检查一次更新；行程新增、编辑及删除会保存到云端。',true);
 }
 function copyShareLink(){
  const v=document.getElementById('shareLink').value;
